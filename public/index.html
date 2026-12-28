@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RotaDalga</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <b class="logo">≋ RotaDalga</b>
+  <button data-panel="route">📏 Rota çiz</button>
+  <button data-panel="port">⚓ Liman / Yanaşma</button>
+  <div class="searchbox"><input id="search" placeholder="Gemi adı, MMSI veya liman ara" autocomplete="off"><div id="results" hidden></div></div>
+  <span id="status">AIS bekleniyor…</span>
+  <button data-panel="settings">⚙ Ayarlar</button>
+  <button id="keybtn">AIS anahtarı</button>
+</header>
+<div id="stage">
+  <div id="map"></div>
+  <div id="layers">
+    <button data-wx="" class="on">Harita</button>
+    <button data-wx="wind">Rüzgar</button>
+    <button data-wx="gust">Ani rüzgar</button>
+    <button data-wx="wave">Dalga</button>
+  </div>
+  <div id="timeline" hidden>
+    <button id="play">▶</button><input id="wxhour" type="range" min="0" max="168" value="0"><b id="wxtime"></b>
+    <div id="legend"></div>
+  </div>
+  <div id="hint" hidden></div>
+  <aside id="panel" hidden>
+    <button id="close" title="Kapat">×</button>
+    <section id="p-ship"></section>
+    <section id="p-route">
+      <h2>Rota</h2>
+      <p class="hint">Haritaya tıkla: nokta ekle. Noktayı sürükle: taşı. Çizgideki küçük yuvarlağı sürükle: araya nokta ekle. Noktaya sağ tıkla: sil.</p>
+      <div class="row"><button id="draw" class="primary">Çizimi bitir</button><button id="undo">Geri al</button><button id="clear">Sil</button><button id="reverse">Ters çevir</button></div>
+      <div id="total"></div>
+      <label>Hız (knot)<input id="speed" type="number" value="12" min="1" max="40"></label>
+      <label>Kalkış<input id="depart" type="datetime-local"></label>
+      <label>Açıktan geçiş farkı (mil)<input id="shift" type="number" value="3" min="1" max="50"></label>
+      <div class="row"><button id="calc" class="primary">Rotanın havasını göster</button><button id="compare">İskele / sancak karşılaştır</button></div>
+      <div id="compareout"></div><div id="summary"></div><div id="daily"></div><div id="table"></div>
+      <details><summary>Bacaklar</summary><div id="legs"></div></details>
+      <div class="row"><button id="save">Rotayı kaydet</button><button id="gpx">GPX indir</button></div>
+      <div id="saved"></div>
+    </section>
+    <section id="p-port">
+      <h2>Liman / yanaşma</h2>
+      <p class="hint">Haritada liman, şamandıra veya demir yerine tıkla.</p>
+      <div id="portout"></div>
+    </section>
+    <section id="p-settings">
+      <h2>Ayarlar</h2>
+      <label>Dalga sınırı (m)<input id="maxwave" type="number" value="1.5" step="0.1" min="0.1"></label>
+      <label>Rüzgar sınırı (kn)<input id="maxwind" type="number" value="20" min="1"></label>
+      <label>Ani rüzgar sınırı (kn)<input id="maxgust" type="number" value="30" min="1"></label>
+      <label>Trafik ayrım şeritleri<input id="tss" type="checkbox" checked></label>
+      <label>Deniz işaretleri<input id="seamarks" type="checkbox" checked></label>
+      <p class="warn">Yalnızca ön bilgidir, seyir cihazı değildir. Ayrım şeritleri gönüllü harita verisinden gelir, eksik veya yanlış olabilir. Resmi harita ve kaptan kararı esastır.</p>
+      <p class="hint">Hava: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0) · AIS: <a href="https://openwaters.io/ais/faq/license/" target="_blank" rel="noopener">Open Waters ve kaynakları</a> · Ayrım şeritleri: © OpenStreetMap katkıcıları</p>
+    </section>
+  </aside>
+  <div id="coords"></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script src="geo.js"></script>
+<script src="weather.js"></script>
+<script src="tss.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
