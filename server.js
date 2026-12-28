@@ -1,5 +1,8 @@
 // RotaDalga - yerel sunucu. Bagimlilik yok, Node 22+ yeterli.
 const http = require('http'), fs = require('fs'), path = require('path');
+let searoute = null;
+try { searoute = require('searoute-js'); } catch { console.log('searoute-js yüklü değil, otomatik rota kapalı'); }
+const WINDY_KEY = 6KusvDnkMbUzfojqap5zDikJDsgWhADf || ''; // Render Environment'tan veya yerelden okur
 const PORT = +process.env.PORT || 3000;
 const AIS_URL = process.env.AIS_URL || 'wss://ais.openwaters.io/v0/stream';
 const KEY_FILE = path.join(__dirname, 'anahtar.txt');
